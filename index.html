@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>That’s My Year</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7edf1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Year">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--bg:#f7edf1;--card:rgba(255,250,252,.72);--ink:#3d2b3d;--mut:#8d7a8f;--rose:#d98fa8;--line:#e6d0da;--b1:rgba(217,143,168,.38);--b2:rgba(205,191,227,.5);--b3:rgba(185,205,181,.4);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1622;--card:rgba(52,37,56,.7);--ink:#f6e8ef;--mut:#b9a3bd;--line:#4a3550;--b1:rgba(217,143,168,.18);--b2:rgba(150,130,200,.22);--b3:rgba(130,170,140,.14)}}
+*{box-sizing:inherit}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:radial-gradient(circle at 12% 8%,var(--b1),transparent 42%),radial-gradient(circle at 95% 35%,var(--b2),transparent 48%),radial-gradient(circle at 15% 95%,var(--b3),transparent 42%);background-attachment:fixed;color:var(--ink);font:400 16px/1.45 "DM Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(100px + env(safe-area-inset-bottom))}
+#app{max-width:560px;margin:0 auto;padding:14px 16px}
+h1,h2,.big,.stage h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+h1{font-size:46px;letter-spacing:-.01em;line-height:1;margin:10px 0 16px;font-style:italic}
+h2{font-size:25px;margin:0 0 12px}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:532px;margin:0 auto;display:flex;gap:2px;padding:5px;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;border:1px solid var(--line);z-index:5}
+nav button{flex:1;padding:11px 2px;border:0;border-radius:999px;background:none;color:var(--mut);font:inherit;font-size:14px}
+nav button.on{background:var(--rose);color:#3d2b3d;font-weight:500}
+button,input,textarea,select{font:inherit;color:inherit}
+.date{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.date input{flex:1;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);min-width:0}
+.date button,.sm{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.sec{background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:26px;padding:18px;margin-bottom:14px;border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chk,.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:none;font-size:15px}
+.chk.on,.chip.on{background:var(--rose);border-color:var(--rose);color:#3d2b3d;font-weight:500}
+.chk.on::before{content:"✿ "}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.ctr{display:flex;align-items:center;gap:12px}
+.ctr button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;line-height:1}
+.ctr button[data-a=inc]{background:var(--rose);border-color:var(--rose);color:#3d2b3d}
+.ctr b{min-width:24px;text-align:center;font-family:"Instrument Serif",Georgia,serif;font-size:26px;font-weight:400}
+.ctr b.z{color:var(--mut)}
+.fld{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:18px;background:transparent;margin:4px 0 8px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 14px}
+.lbl{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+.sel{display:flex;gap:8px;margin-bottom:14px}
+.sel select{flex:1;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.stage{position:relative;overflow:hidden;border-radius:32px;min-height:64vh;padding:30px 26px;color:#3d2b3d;display:flex;flex-direction:column;justify-content:center;cursor:pointer;user-select:none}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.stage h3{margin:0;font-size:28px;font-style:italic}
+.big{font-size:128px;line-height:.95;letter-spacing:-.02em;margin:10px 0 0}
+.bl{font-size:17px;margin:0 0 18px}
+.st{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(61,43,61,.22);font-size:16px}
+.st b{font-weight:500;text-align:right}
+.dots{display:flex;gap:4px;margin:0 0 12px}
+.dots i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--rose)}
+.pn{display:flex;gap:10px;margin-top:12px}
+.pn button{flex:1;padding:13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.pn button:last-child{background:var(--rose);border-color:var(--rose);color:#3d2b3d}
+.g0{background:linear-gradient(150deg,#f3c9d8,#d9cdf0)}
+.g1{background:linear-gradient(150deg,#cfe0f0,#e0d4f2)}
+.g2{background:linear-gradient(150deg,#f5cfc8,#f3e2c4)}
+.g3{background:linear-gradient(150deg,#cfe5d3,#cfe0f0)}
+.g4{background:linear-gradient(150deg,#f3e2c4,#f3c9d8)}
+.g5{background:linear-gradient(150deg,#d9cdf0,#cfe5d3)}
+.hl{font-family:"Instrument Serif",Georgia,serif;font-size:23px;line-height:1.2;margin:12px 0;padding-left:14px;border-left:2px solid #3d2b3d}
+.hl small{font-family:"DM Sans",system-ui,sans-serif;font-size:13px;opacity:.7}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+@media(prefers-reduced-motion:no-preference){.stage{transition:background .3s}.chk,.chip,.ctr button{transition:transform .12s}.chk:active,.chip:active,.ctr button:active{transform:scale(.94)}}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<script>
+// ====== YOUR TRACKER LIST (edit here!) ======
+// format: id:Label:type[:max]  — types: c = tick, n = counter, m = mood slider, h = hours, w = where, t = text, l = list of names
+const A=[
+["🧠 Mood & feelings","mood:Mood today:m|happy:Happy day:c|ok:Okay day:c|sad:Sad day:c|lonely:Lonely:c|confident:Confident:c|peace:Genuinely at peace:c|energetic:Energetic:c|greatday:Ridiculously good day:c|cried:Times I cried:n|first:Times I put myself first:n"],
+["🏃 Body","sleep:Hours of sleep:h|vit:Took vitamins:c|water:Drank enough water:c|stretch:Stretched:c|outside:Went outside:c|sick:Sick day:c|gym:Gym visits:n|run:Runs:n|walk:Walks:n|sport:Other sports sessions:n|ergo:Ergo exercises:n|physio:Physio exercises:n"],
+["🧹 Home & habits","clean:Apartment clean tonight:c|bed:Made my bed:c|journal:Journaled:c|skin:Skincare:c|noscroll:Avoided scrolling:c|todo:Finished my to-do list:c|proc:Did something I procrastinated:c|read:Read today:c|laundry:Laundry loads:n:3|cleaned:Times I cleaned:n|transit:Public transport rides:n|late:Times I was late:n"],
+["🏡 Where was I today?","where:Pick one:w|elsewhere:Slept somewhere else:c|daytrip:Day trip:c"],
+["☕ Food & drinks","cafe:Café visits:n|coffee:Coffees:n|eltony:ElTonys:n|eatout:Ate out:n|order:Ordered food:n|cook:Cooked for myself:n|newrecipe:New recipes:n|newrest:New restaurants:n|newfood:New foods:n"],
+["💸 Money & shopping","nospend:No-spend day:c|finresp:Financially responsible decisions:n|impulse:Impulse purchases:n|online:Online orders:n|clothes:Clothes bought:n|parcel:Parcels received 📦:n"],
+["📝 Daily diary","high:Today’s highlight:t|low:Today’s lowlight:t"]
+];
+const B=[
+["❤️ Love & dating","crush:New crush:c|flirt:Flirted:c|d1:First date:c|d2:Second date:c|d3:Third date:c|dx:Another date (4th+):c|kissnew:Kissed someone new:c|relstart:Relationship started:c|heartbreak:Heartbreak:c|newppl:New people met:n|kiss:Kisses:n"],
+["🫂 Friends & family","fam:Saw my family:c|bff:Saw my best friend:c|friends:Met other friends:c|girls:Girls’ night:c|famgath:Family gathering:c|newfriend:New friendship:c|party:Party:c|bday:Birthday celebrated:c|hosted:Hosted someone:c|deep:Deep conversation:c"],
+["🎬 Entertainment","movie:Movies watched:n|series:Series watched:n|book:Books finished:n|concert:Concerts:n|festival:Festivals:n|hobby:New hobbies tried:n"],
+["🌍 Adventures","city:Cities visited:n|country:Countries visited:n|weekend:Weekend trips:n|flight:Flights:n|newplace:New places discovered:n|spont:Spontaneous activities:n|scary:Scary things I did:n|yes:Said yes to something unexpected:n|firsttime:First-time experiences:n|comfort:Outside my comfort zone:n|sunset:Sunsets watched:n|swim:Times I went swimming:n|view:Beautiful views found:n"],
+["🤪 Chaos","embarrass:Embarrassed myself:n|lateup:Stayed up way too late:n|dance:Danced alone:n|cryfunny:Cried over something ridiculous:n|exist:Existential crises:n|never:Said «I’m never doing that again»:n"]
+];
+const WHERE=["Home","Parents","Friends","Holiday","Other"];
+// ====== APP ======
+const KEY="thatsmyyear-data";
+let data={},cur,tab="tonight",ws={y:0,m:0,i:0};
+try{data=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){data={}}
+const $=s=>document.querySelector(s);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+cur=iso(new Date());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert("Couldn’t save. Is private browsing on?")}}
+const get=k=>(data[cur]||{})[k];
+function set(k,v){
+  const empty=v===0||v===""||v===undefined||(Array.isArray(v)&&!v.length);
+  if(empty){if(data[cur]){delete data[cur][k];if(!Object.keys(data[cur]).length)delete data[cur]}}
+  else{(data[cur]=data[cur]||{})[k]=v}
+  save();
+}
+const parse=s=>s.split("|").map(x=>{const p=x.split(":");return{id:p[0],label:p[1],type:p[2],max:+p[3]||99}});
+function itemHTML(it){
+  const v=get(it.id),k=`data-k="${it.id}"`;
+  if(it.type==="c")return`<button class="chk${v?" on":""}" ${k} data-a="tick">${esc(it.label)}</button>`;
+  return"";
+}
+function section(s){
+  const items=parse(s[1]);let h=`<div class="sec"><h2>${s[0]}</h2>`;
+  const ticks=items.filter(i=>i.type==="c");
+  if(ticks.length)h+=`<div class="chips">${ticks.map(itemHTML).join("")}</div>`;
+  items.filter(i=>i.type!=="c").forEach(it=>{
+    const v=get(it.id),k=`data-k="${it.id}"`;
+    if(it.type==="n")h+=`<div class="row"><span>${esc(it.label)}</span><div class="ctr"><button ${k} data-a="dec" aria-label="less">−</button><b class="${v?"":"z"}">${v||0}</b><button ${k} data-a="inc" data-max="${it.max}" aria-label="more">+</button></div></div>`;
+    if(it.type==="m")h+=`<label class="lbl">${esc(it.label)}: <b id="mv">${v||"not set"}</b>${v?"/10":""}</label><input type="range" min="1" max="10" value="${v||5}" ${k} data-a="mood" style="width:100%;accent-color:var(--rose)">`;
+    if(it.type==="h")h+=`<label class="lbl">${esc(it.label)}</label><input class="fld" type="number" step="0.5" min="0" max="24" inputmode="decimal" value="${v||""}" ${k} data-a="num" placeholder="e.g. 7.5">`;
+    if(it.type==="w")h+=`<div class="chips">${WHERE.map(w=>`<button class="chip${v===w?" on":""}" ${k} data-a="where" data-v="${w}">${w}</button>`).join("")}</div>`;
+    if(it.type==="t")h+=`<label class="lbl">${esc(it.label)}</label><textarea class="fld" rows="2" ${k} data-a="text">${esc(v||"")}</textarea>`;
+    if(it.type==="l")h+=`<label class="lbl">${esc(it.label)}</label><div class="chips">${(v||[]).map((n,i)=>`<button class="chip on" ${k} data-a="rmlist" data-i="${i}">${esc(n)} ✕</button>`).join("")}</div><input class="fld" ${k} data-a="addlist" placeholder="Type a name and press enter">`;
+  });
+  return h+"</div>";
+}
+function dateBar(){
+  return`<div class="date"><button data-a="day" data-d="-1" aria-label="previous day">‹</button><input type="date" value="${cur}" data-a="pick"><button data-a="day" data-d="1" aria-label="next day">›</button><button data-a="today">Today</button></div>`;
+}
+function render(){
+  $("#nav").innerHTML=[["tonight","☾ tonight"],["moments","✦ moments"],["wrapped","✿ wrapped"],["backup","♡ backup"]].map(t=>`<button data-a="tab" data-v="${t[0]}" class="${tab===t[0]?"on":""}">${t[1]}</button>`).join("");
+  let h="";
+  if(tab==="tonight")h=`<h1>tonight</h1>`+dateBar()+A.map(section).join("");
+  if(tab==="moments")h=`<h1>moments</h1><p class="hint">Tap + whenever something happens. It gets saved on the date shown below.</p>`+dateBar()+B.map(section).join("");
+  if(tab==="wrapped")h=wrapped();
+  if(tab==="backup")h=`<h1>backup</h1><div class="sec"><p>Your data lives only in this browser on this device. Download a backup now and then, especially before clearing browser data!</p><button class="sm" data-a="export">Download backup</button> <label class="sm" style="display:inline-block">Restore backup<input type="file" accept=".json" data-a="import" hidden></label><p class="hint" style="margin-top:12px">Days logged so far: ${Object.keys(data).length}</p></div>`;
+  $("#app").innerHTML=h;
+}
+// ====== WRAPPED ======
+function wrapped(){
+  const now=new Date(),years=[...new Set([2027,now.getFullYear(),...Object.keys(data).map(d=>+d.slice(0,4))])].sort();
+  if(!ws.y){ws.y=years.includes(now.getFullYear())?now.getFullYear():2027;ws.m=now.getFullYear()===ws.y?now.getMonth()+1:0}
+  const sel=`<div class="sel"><select data-a="wy">${years.map(y=>`<option ${y===ws.y?"selected":""}>${y}</option>`).join("")}</select><select data-a="wm"><option value="0">Whole year</option>${MON.map((m,i)=>`<option value="${i+1}" ${ws.m===i+1?"selected":""}>${m}</option>`).join("")}</select></div>`;
+  const pre=ws.y+(ws.m?"-"+String(ws.m).padStart(2,"0"):"");
+  const days=Object.keys(data).filter(d=>d.startsWith(pre)).sort();
+  const name=(ws.m?MON[ws.m-1]+" ":"")+ws.y;
+  if(!days.length)return`<h1>wrapped</h1>`+sel+`<div class="empty">Nothing logged for ${name} yet.<br>Fill in a few evenings first!</div>`;
+  const S=id=>days.reduce((a,d)=>a+(+data[d][id]||0),0);
+  const C=id=>days.filter(d=>data[d][id]).length;
+  const U=id=>{const m=new Map();days.forEach(d=>(data[d][id]||[]).forEach(n=>m.set(n.trim().toLowerCase(),n.trim())));return[...m.values()]};
+  const moods=days.map(d=>data[d].mood).filter(Boolean),sl=days.map(d=>+data[d].sleep).filter(Boolean);
+  const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):"–";
+  const W=w=>days.filter(d=>data[d].where===w).length;
+  let best=0,run=0,prev=null;
+  days.forEach(d=>{const t=new Date(d+"T12:00:00");run=prev&&Math.round((t-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=t});
+  const bestDay=days.filter(d=>data[d].mood).sort((a,b)=>data[b].mood-data[a].mood)[0];
+  const hl=days.filter(d=>data[d].high).sort((a,b)=>(data[b].mood||0)-(data[a].mood||0)).slice(0,4);
+  const dates=S("d1")+S("d2")+S("d3")+S("dx");
+  const sl_=[
+  ["✨",name+" wrapped",days.length,"days logged",[["Longest logging streak",best+" days"],["Average mood",avg(moods)+"/10"]]],
+  ["🧠","Your mood",avg(moods),"average mood out of 10",[["Happy days",C("happy")],["Okay days",C("ok")],["Sad days",C("sad")],["Lonely days",C("lonely")],["Confident days",C("confident")],["Days at peace",C("peace")],["Ridiculously good days",C("greatday")],["Times I cried",S("cried")],["Times I put myself first",S("first")],["Best mood day",bestDay?bestDay.split("-").reverse().join(".")+" ("+data[bestDay].mood+"/10)":0]]],
+  ["❤️","Love life",dates,"dates in total",[["Crushes",S("crush")],["First dates",S("d1")],["Second dates",S("d2")],["Third dates",S("d3")],["Kisses",S("kiss")],["Kissed someone new",S("kissnew")],["Times I flirted",S("flirt")],["New people met",S("newppl")],["Relationships started",S("relstart")],["Heartbreaks",S("heartbreak")]]],
+  ["🏃","Body & energy",S("gym")+S("run")+S("sport"),"workout sessions",[["Gym",S("gym")],["Runs",S("run")],["Walks",S("walk")],["Other sports",S("sport")],["Ergo exercises",S("ergo")],["Physio exercises",S("physio")],["Average sleep",avg(sl)+" h"],["Nights with 7h+",sl.filter(x=>x>=7).length],["Water days",C("water")],["Vitamin days",C("vit")],["Energetic days",C("energetic")],["Sick days",C("sick")],["Days I went outside",C("outside")]]],
+  ["☕","Food & drinks",S("coffee"),"coffees",[["Café visits",S("cafe")],["ElTonys",S("eltony")],["Ate out",S("eatout")],["Ordered food",S("order")],["Cooked for myself",S("cook")],["New restaurants",S("newrest")],["New recipes",S("newrecipe")],["New foods",S("newfood")]]],
+  ["🎬","Entertainment",S("movie")+S("series"),"movies & series",[["Movies",S("movie")],["Series",S("series")],["Books finished",S("book")],["Days I read",C("read")],["Concerts",S("concert")],["Festivals",S("festival")],["Parties",S("party")],["New hobbies",S("hobby")]]],
+  ["🌍","Adventures",S("city"),"cities visited",[["Countries",S("country")],["Weekend trips",S("weekend")],["Flights",S("flight")],["New places",S("newplace")],["Spontaneous things",S("spont")],["Scary things",S("scary")],["Said yes to the unexpected",S("yes")],["First-time experiences",S("firsttime")],["Comfort zone leaps",S("comfort")],["Sunsets",S("sunset")],["Swims",S("swim")],["Beautiful views",S("view")]]],
+  ["🫂","Your people",S("fam")+S("bff")+S("friends"),"times I saw loved ones",[["Family",S("fam")],["Best friend",S("bff")],["Other friends",S("friends")],["Girls’ nights",S("girls")],["Family gatherings",S("famgath")],["New friendships",S("newfriend")],["Birthdays",S("bday")],["Hosted someone",S("hosted")],["Deep conversations",S("deep")]]],
+  ["🏡","Whereabouts",W("Home"),"days at home",[["At my parents’",W("Parents")],["At friends’",W("Friends")],["On holiday",W("Holiday")],["Somewhere else",W("Other")],["Nights slept elsewhere",C("elsewhere")],["Day trips",C("daytrip")]]],
+  ["🧹","Daily life & money",C("nospend"),"no-spend days",[["Laundry loads",S("laundry")],["Public transport rides",S("transit")],["Clean apartment evenings",C("clean")],["Made my bed",C("bed")],["Journaled",C("journal")],["Skincare days",C("skin")],["Avoided scrolling",C("noscroll")],["To-do lists finished",C("todo")],["Procrastination beaten",C("proc")],["Times late",S("late")],["Impulse purchases",S("impulse")],["Online orders",S("online")],["Clothes bought",S("clothes")],["Parcels",S("parcel")],["Responsible money decisions",S("finresp")]]],
+  ["🤪","Pure chaos",S("embarrass"),"times I embarrassed myself",[["Stayed up way too late",S("lateup")],["Danced alone",S("dance")],["Cried over something ridiculous",S("cryfunny")],["Existential crises",S("exist")],["«Never doing that again»",S("never")]]]
+  ];
+  if(ws.i>sl_.length)ws.i=0;
+  const total=sl_.length+1;
+  let stage;
+  if(ws.i<sl_.length){const s=sl_[ws.i];
+    stage=`<div class="stage g${ws.i%6}" data-a="next"><h3>${s[0]} ${s[1]}</h3><p class="big">${s[2]}</p><p class="bl">${s[3]}</p>${s[4].filter(r=>r[1]!==0&&r[1]!=="0"&&r[1]!=="–"&&r[1]!=="").map(r=>`<div class="st"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("")}</div>`}
+  else stage=`<div class="stage g0" data-a="next"><h3>🌟 Highlights of ${name}</h3>${hl.length?hl.map(d=>`<p class="hl">${esc(data[d].high)}<br><small>${d.split("-").reverse().join(".")}</small></p>`).join(""):'<p class="bl">No highlights written yet.</p>'}<p class="bl" style="margin-top:14px">That’s your ${ws.m?"month":"year"}. 💜</p></div>`;
+  return`<h1>wrapped</h1>`+sel+`<div class="dots">${Array.from({length:total},(_,i)=>`<i class="${i<=ws.i?"on":""}"></i>`).join("")}</div>`+stage+`<div class="pn"><button data-a="prevs">‹ Back</button><button data-a="next">Next ›</button></div>`;
+}
+// ====== EVENTS ======
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,k=b.dataset.k;
+  if(["tick","inc","dec","where","rmlist"].includes(a)){
+    if(a==="tick")set(k,get(k)?0:1);
+    if(a==="inc"){if((get(k)||0)<+b.dataset.max)set(k,(get(k)||0)+1)}
+    if(a==="dec")set(k,Math.max(0,(get(k)||0)-1));
+    if(a==="where")set(k,get(k)===b.dataset.v?"":b.dataset.v);
+    if(a==="rmlist"){const l=[...(get(k)||[])];l.splice(+b.dataset.i,1);set(k,l)}
+    const y=scrollY;render();scrollTo(0,y);return;
+  }
+  if(a==="tab"){tab=b.dataset.v;render();scrollTo(0,0)}
+  if(a==="day"){const d=new Date(cur+"T12:00:00");d.setDate(d.getDate()+ +b.dataset.d);cur=iso(d);render()}
+  if(a==="today"){cur=iso(new Date());render()}
+  if(a==="next"){ws.i++;render()}
+  if(a==="prevs"){ws.i=Math.max(0,ws.i-1);render()}
+  if(a==="export"){const u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download="my-year-backup-"+iso(new Date())+".json";l.click()}
+});
+document.addEventListener("change",e=>{
+  const t=e.target,a=t.dataset.a,k=t.dataset.k;if(!a)return;
+  if(a==="pick"&&t.value){cur=t.value;render()}
+  if(a==="num")set(k,t.value?+t.value:0);
+  if(a==="text")set(k,t.value.trim());
+  if(a==="wy"){ws.y=+t.value;ws.i=0;render()}
+  if(a==="wm"){ws.m=+t.value;ws.i=0;render()}
+  if(a==="import"&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d!=="object")throw 0;if(confirm("Replace all current data with this backup?")){data=d;save();render();alert("Restored!")}}catch(x){alert("That file doesn’t look like a backup.")}};r.readAsText(t.files[0])}
+});
+document.addEventListener("input",e=>{
+  const t=e.target;if(t.dataset.a==="mood"){set(t.dataset.k,+t.value);const m=$("#mv");if(m)m.textContent=t.value}
+});
+document.addEventListener("keydown",e=>{
+  const t=e.target;if(t.dataset&&t.dataset.a==="addlist"&&e.key==="Enter"&&t.value.trim()){
+    set(t.dataset.k,[...(get(t.dataset.k)||[]),t.value.trim()]);render();
+    const n=document.querySelector(`[data-a="addlist"][data-k="${t.dataset.k}"]`);if(n)n.focus();
+  }
+});
+render();
+if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>

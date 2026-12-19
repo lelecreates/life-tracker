@@ -68,6 +68,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hl{font-family:"Instrument Serif",Georgia,serif;font-size:23px;line-height:1.2;margin:12px 0;padding-left:14px;border-left:2px solid #3d2b3d}
 .hl small{font-family:"DM Sans",system-ui,sans-serif;font-size:13px;opacity:.7}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}
+.lang{display:flex;justify-content:flex-end;gap:4px}
+.lang button{padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px;color:var(--mut)}
+.lang button.on{background:var(--rose);border-color:var(--rose);color:#3d2b3d;font-weight:500}
 @media(prefers-reduced-motion:no-preference){.stage{transition:background .3s}.chk,.chip,.ctr button{transition:transform .12s}.chk:active,.chip:active,.ctr button:active{transform:scale(.94)}}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
@@ -95,6 +98,48 @@ const B=[
 ["🤪 Chaos","embarrass:Embarrassed myself:n|lateup:Stayed up way too late:n|dance:Danced alone:n|cryfunny:Cried over something ridiculous:n|exist:Existential crises:n|never:Said «I’m never doing that again»:n"]
 ];
 const WHERE=["Home","Parents","Friends","Holiday","Other"];
+// ====== LANGUAGE (EN / DE) ======
+const MON_DE=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+let lang="en";
+try{lang=localStorage.getItem("thatsmyyear-lang")||""}catch(e){}
+if(lang!=="en"&&lang!=="de")lang=(navigator.language||"en").toLowerCase().startsWith("de")?"de":"en";
+document.documentElement.lang=lang;
+const DEID={mood:"Stimmung heute",happy:"Glücklicher Tag",ok:"Ganz okayer Tag",sad:"Trauriger Tag",lonely:"Einsam",confident:"Selbstbewusst",peace:"Richtig im Frieden mit mir",energetic:"Energiegeladen",greatday:"Absurd guter Tag",cried:"Mal geweint",first:"Mal an mich selbst gedacht",
+sleep:"Stunden Schlaf",vit:"Vitamine genommen",water:"Genug Wasser getrunken",stretch:"Gedehnt",outside:"War draussen",sick:"Krank",gym:"Gym-Besuche",run:"Läufe",walk:"Spaziergänge",sport:"Andere Sporteinheiten",ergo:"Ergo-Übungen",physio:"Physio-Übungen",
+clean:"Wohnung heute Abend sauber",bed:"Bett gemacht",journal:"Tagebuch geschrieben",skin:"Hautpflege",noscroll:"Scrollen vermieden",todo:"To-do-Liste abgehakt",proc:"Etwas Aufgeschobenes erledigt",read:"Heute gelesen",laundry:"Wäscheladungen",cleaned:"Mal geputzt",transit:"ÖV-Fahrten",late:"Mal zu spät gekommen",
+where:"Such eins aus",elsewhere:"Woanders geschlafen",daytrip:"Tagesausflug",
+cafe:"Café-Besuche",coffee:"Kaffees",eltony:"ElTonys",eatout:"Auswärts gegessen",order:"Essen bestellt",cook:"Für mich gekocht",newrecipe:"Neue Rezepte",newrest:"Neue Restaurants",newfood:"Neues Essen probiert",
+nospend:"No-Spend-Tag",finresp:"Finanziell vernünftige Entscheidungen",impulse:"Impulskäufe",online:"Online-Bestellungen",clothes:"Kleider gekauft",parcel:"Pakete erhalten 📦",high:"Highlight des Tages",low:"Lowlight des Tages",
+crush:"Neuer Crush",flirt:"Geflirtet",d1:"Erstes Date",d2:"Zweites Date",d3:"Drittes Date",dx:"Weiteres Date (4.+)",kissnew:"Jemand Neuen geküsst",relstart:"Beziehung gestartet",heartbreak:"Liebeskummer",newppl:"Neue Leute kennengelernt",kiss:"Küsse",
+fam:"Familie gesehen",bff:"Beste:n Freund:in gesehen",friends:"Andere Freund:innen getroffen",girls:"Girls’ Night",famgath:"Familientreffen",newfriend:"Neue Freundschaft",party:"Party",bday:"Geburtstag gefeiert",hosted:"Gäste gehabt",deep:"Tiefes Gespräch",
+movie:"Filme geschaut",series:"Serien geschaut",book:"Bücher fertig gelesen",concert:"Konzerte",festival:"Festivals",hobby:"Neue Hobbys ausprobiert",
+city:"Besuchte Städte",country:"Besuchte Länder",weekend:"Wochenendtrips",flight:"Flüge",newplace:"Neue Orte entdeckt",spont:"Spontane Aktivitäten",scary:"Beängstigende Dinge getan",yes:"Ja gesagt zu etwas Unerwartetem",firsttime:"Erste Male erlebt",comfort:"Ausserhalb der Komfortzone",sunset:"Sonnenuntergänge geschaut",swim:"Mal schwimmen gewesen",view:"Schöne Aussichten entdeckt",
+embarrass:"Mich blamiert",lateup:"Viel zu lange aufgeblieben",dance:"Allein getanzt",cryfunny:"Wegen etwas Lächerlichem geweint",exist:"Existenzkrisen",never:"«Das mach ich nie wieder» gesagt"};
+const DE={"☾ tonight":"☾ heute","✦ moments":"✦ momente","tonight":"heute","moments":"momente","Today":"Heute","not set":"nicht gesetzt","e.g. 7.5":"z. B. 7.5",
+"Home":"Zuhause","Parents":"Eltern","Friends":"Freund:innen","Holiday":"Ferien","Other":"Anderes",
+"🧠 Mood & feelings":"🧠 Stimmung & Gefühle","🏃 Body":"🏃 Körper","🧹 Home & habits":"🧹 Zuhause & Gewohnheiten","🏡 Where was I today?":"🏡 Wo war ich heute?","☕ Food & drinks":"☕ Essen & Trinken","💸 Money & shopping":"💸 Geld & Shopping","📝 Daily diary":"📝 Tagebuch",
+"❤️ Love & dating":"❤️ Liebe & Dating","🫂 Friends & family":"🫂 Freund:innen & Familie","🎬 Entertainment":"🎬 Unterhaltung","🌍 Adventures":"🌍 Abenteuer","🤪 Chaos":"🤪 Chaos",
+"Tap + whenever something happens. It gets saved on the date shown below.":"Tippe auf +, sobald etwas passiert. Es wird am angezeigten Datum gespeichert.",
+"Your data lives only in this browser on this device. Download a backup now and then, especially before clearing browser data!":"Deine Daten leben nur in diesem Browser auf diesem Gerät. Lade ab und zu ein Backup herunter, vor allem bevor du Browserdaten löschst!",
+"Download backup":"Backup herunterladen","Restore backup":"Backup wiederherstellen","Days logged so far:":"Bisher geloggte Tage:",
+"Couldn’t save. Is private browsing on?":"Speichern hat nicht geklappt. Ist der private Modus an?","Replace all current data with this backup?":"Alle aktuellen Daten durch dieses Backup ersetzen?","Restored!":"Wiederhergestellt!","That file doesn’t look like a backup.":"Diese Datei sieht nicht nach einem Backup aus.",
+"Whole year":"Ganzes Jahr","‹ Back":"‹ Zurück","Next ›":"Weiter ›","No highlights written yet.":"Noch keine Highlights geschrieben.",
+"Your mood":"Deine Stimmung","Love life":"Liebesleben","Body & energy":"Körper & Energie","Food & drinks":"Essen & Trinken","Entertainment":"Unterhaltung","Adventures":"Abenteuer","Your people":"Deine Leute","Whereabouts":"Aufenthaltsorte","Daily life & money":"Alltag & Geld","Pure chaos":"Pures Chaos",
+"days logged":"Tage geloggt","average mood out of 10":"Durchschnittsstimmung von 10","dates in total":"Dates insgesamt","workout sessions":"Workouts","coffees":"Kaffees","movies & series":"Filme & Serien","cities visited":"besuchte Städte","times I saw loved ones":"Mal Liebste getroffen","days at home":"Tage zuhause","no-spend days":"No-Spend-Tage","times I embarrassed myself":"Mal blamiert","days":"Tage",
+"Longest logging streak":"Längste Logging-Serie","Average mood":"Durchschnittsstimmung","Happy days":"Glückliche Tage","Okay days":"Ganz okaye Tage","Sad days":"Traurige Tage","Lonely days":"Einsame Tage","Confident days":"Selbstbewusste Tage","Days at peace":"Tage im Frieden","Ridiculously good days":"Absurd gute Tage","Times I cried":"Mal geweint","Times I put myself first":"Mal an mich gedacht","Best mood day":"Tag mit bester Stimmung",
+"Crushes":"Crushes","First dates":"Erste Dates","Second dates":"Zweite Dates","Third dates":"Dritte Dates","Kisses":"Küsse","Kissed someone new":"Jemand Neuen geküsst","Times I flirted":"Mal geflirtet","New people met":"Neue Leute getroffen","Relationships started":"Beziehungen gestartet","Heartbreaks":"Liebeskummer",
+"Gym":"Gym","Runs":"Läufe","Walks":"Spaziergänge","Other sports":"Andere Sportarten","Ergo exercises":"Ergo-Übungen","Physio exercises":"Physio-Übungen","Average sleep":"Durchschnittlicher Schlaf","Nights with 7h+":"Nächte mit 7h+","Water days":"Wasser-Tage","Vitamin days":"Vitamin-Tage","Energetic days":"Energie-Tage","Sick days":"Krankheitstage","Days I went outside":"Tage draussen",
+"Café visits":"Café-Besuche","ElTonys":"ElTonys","Ate out":"Auswärts gegessen","Ordered food":"Essen bestellt","Cooked for myself":"Für mich gekocht","New restaurants":"Neue Restaurants","New recipes":"Neue Rezepte","New foods":"Neues Essen",
+"Movies":"Filme","Series":"Serien","Books finished":"Bücher fertig","Days I read":"Lese-Tage","Concerts":"Konzerte","Festivals":"Festivals","Parties":"Partys","New hobbies":"Neue Hobbys",
+"Countries":"Länder","Weekend trips":"Wochenendtrips","Flights":"Flüge","New places":"Neue Orte","Spontaneous things":"Spontane Sachen","Scary things":"Beängstigende Dinge","Said yes to the unexpected":"Ja zum Unerwarteten gesagt","First-time experiences":"Erste Male","Comfort zone leaps":"Sprünge aus der Komfortzone","Sunsets":"Sonnenuntergänge","Swims":"Mal schwimmen","Beautiful views":"Schöne Aussichten",
+"Family":"Familie","Best friend":"Beste:r Freund:in","Other friends":"Andere Freund:innen","Girls’ nights":"Girls’ Nights","Family gatherings":"Familientreffen","New friendships":"Neue Freundschaften","Birthdays":"Geburtstage","Hosted someone":"Gäste gehabt","Deep conversations":"Tiefe Gespräche",
+"At my parents’":"Bei meinen Eltern","At friends’":"Bei Freund:innen","On holiday":"In den Ferien","Somewhere else":"Woanders","Nights slept elsewhere":"Nächte woanders geschlafen","Day trips":"Tagesausflüge",
+"Laundry loads":"Wäscheladungen","Public transport rides":"ÖV-Fahrten","Clean apartment evenings":"Abende mit sauberer Wohnung","Made my bed":"Bett gemacht","Journaled":"Tagebuch geschrieben","Skincare days":"Hautpflege-Tage","Avoided scrolling":"Scrollen vermieden","To-do lists finished":"To-do-Listen erledigt","Procrastination beaten":"Aufschieberitis besiegt","Times late":"Mal zu spät","Impulse purchases":"Impulskäufe","Online orders":"Online-Bestellungen","Clothes bought":"Kleider gekauft","Parcels":"Pakete","Responsible money decisions":"Vernünftige Geldentscheidungen",
+"Stayed up way too late":"Viel zu lange aufgeblieben","Danced alone":"Allein getanzt","Cried over something ridiculous":"Wegen Lächerlichem geweint","Existential crises":"Existenzkrisen","«Never doing that again»":"«Mach ich nie wieder»"};
+const tr=s=>(lang==="de"&&DE[s])||s;
+const L=it=>(lang==="de"&&DEID[it.id])||it.label;
+const MONL=()=>lang==="de"?MON_DE:MON;
+const langBar=()=>`<div class="lang"><button class="${lang==="en"?"on":""}" data-a="lang" data-v="en">EN</button><button class="${lang==="de"?"on":""}" data-a="lang" data-v="de">DE</button></div>`;
 // ====== APP ======
 const KEY="thatsmyyear-data";
 let data={},cur,tab="tonight",ws={y:0,m:0,i:0};
@@ -104,7 +149,7 @@ const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 cur=iso(new Date());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert("Couldn’t save. Is private browsing on?")}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert(tr("Couldn’t save. Is private browsing on?"))}}
 const get=k=>(data[cur]||{})[k];
 function set(k,v){
   const empty=v===0||v===""||v===undefined||(Array.isArray(v)&&!v.length);
@@ -115,45 +160,45 @@ function set(k,v){
 const parse=s=>s.split("|").map(x=>{const p=x.split(":");return{id:p[0],label:p[1],type:p[2],max:+p[3]||99}});
 function itemHTML(it){
   const v=get(it.id),k=`data-k="${it.id}"`;
-  if(it.type==="c")return`<button class="chk${v?" on":""}" ${k} data-a="tick">${esc(it.label)}</button>`;
+  if(it.type==="c")return`<button class="chk${v?" on":""}" ${k} data-a="tick">${esc(L(it))}</button>`;
   return"";
 }
 function section(s){
-  const items=parse(s[1]);let h=`<div class="sec"><h2>${s[0]}</h2>`;
+  const items=parse(s[1]);let h=`<div class="sec"><h2>${tr(s[0])}</h2>`;
   const ticks=items.filter(i=>i.type==="c");
   if(ticks.length)h+=`<div class="chips">${ticks.map(itemHTML).join("")}</div>`;
   items.filter(i=>i.type!=="c").forEach(it=>{
     const v=get(it.id),k=`data-k="${it.id}"`;
-    if(it.type==="n")h+=`<div class="row"><span>${esc(it.label)}</span><div class="ctr"><button ${k} data-a="dec" aria-label="less">−</button><b class="${v?"":"z"}">${v||0}</b><button ${k} data-a="inc" data-max="${it.max}" aria-label="more">+</button></div></div>`;
-    if(it.type==="m")h+=`<label class="lbl">${esc(it.label)}: <b id="mv">${v||"not set"}</b>${v?"/10":""}</label><input type="range" min="1" max="10" value="${v||5}" ${k} data-a="mood" style="width:100%;accent-color:var(--rose)">`;
-    if(it.type==="h")h+=`<label class="lbl">${esc(it.label)}</label><input class="fld" type="number" step="0.5" min="0" max="24" inputmode="decimal" value="${v||""}" ${k} data-a="num" placeholder="e.g. 7.5">`;
-    if(it.type==="w")h+=`<div class="chips">${WHERE.map(w=>`<button class="chip${v===w?" on":""}" ${k} data-a="where" data-v="${w}">${w}</button>`).join("")}</div>`;
-    if(it.type==="t")h+=`<label class="lbl">${esc(it.label)}</label><textarea class="fld" rows="2" ${k} data-a="text">${esc(v||"")}</textarea>`;
-    if(it.type==="l")h+=`<label class="lbl">${esc(it.label)}</label><div class="chips">${(v||[]).map((n,i)=>`<button class="chip on" ${k} data-a="rmlist" data-i="${i}">${esc(n)} ✕</button>`).join("")}</div><input class="fld" ${k} data-a="addlist" placeholder="Type a name and press enter">`;
+    if(it.type==="n")h+=`<div class="row"><span>${esc(L(it))}</span><div class="ctr"><button ${k} data-a="dec" aria-label="less">−</button><b class="${v?"":"z"}">${v||0}</b><button ${k} data-a="inc" data-max="${it.max}" aria-label="more">+</button></div></div>`;
+    if(it.type==="m")h+=`<label class="lbl">${esc(L(it))}: <b id="mv">${v||tr("not set")}</b>${v?"/10":""}</label><input type="range" min="1" max="10" value="${v||5}" ${k} data-a="mood" style="width:100%;accent-color:var(--rose)">`;
+    if(it.type==="h")h+=`<label class="lbl">${esc(L(it))}</label><input class="fld" type="number" step="0.5" min="0" max="24" inputmode="decimal" value="${v||""}" ${k} data-a="num" placeholder="${tr("e.g. 7.5")}">`;
+    if(it.type==="w")h+=`<div class="chips">${WHERE.map(w=>`<button class="chip${v===w?" on":""}" ${k} data-a="where" data-v="${w}">${tr(w)}</button>`).join("")}</div>`;
+    if(it.type==="t")h+=`<label class="lbl">${esc(L(it))}</label><textarea class="fld" rows="2" ${k} data-a="text">${esc(v||"")}</textarea>`;
+    if(it.type==="l")h+=`<label class="lbl">${esc(L(it))}</label><div class="chips">${(v||[]).map((n,i)=>`<button class="chip on" ${k} data-a="rmlist" data-i="${i}">${esc(n)} ✕</button>`).join("")}</div><input class="fld" ${k} data-a="addlist" placeholder="Type a name and press enter">`;
   });
   return h+"</div>";
 }
 function dateBar(){
-  return`<div class="date"><button data-a="day" data-d="-1" aria-label="previous day">‹</button><input type="date" value="${cur}" data-a="pick"><button data-a="day" data-d="1" aria-label="next day">›</button><button data-a="today">Today</button></div>`;
+  return`<div class="date"><button data-a="day" data-d="-1" aria-label="previous day">‹</button><input type="date" value="${cur}" data-a="pick"><button data-a="day" data-d="1" aria-label="next day">›</button><button data-a="today">${tr("Today")}</button></div>`;
 }
 function render(){
-  $("#nav").innerHTML=[["tonight","☾ tonight"],["moments","✦ moments"],["wrapped","✿ wrapped"],["backup","♡ backup"]].map(t=>`<button data-a="tab" data-v="${t[0]}" class="${tab===t[0]?"on":""}">${t[1]}</button>`).join("");
+  $("#nav").innerHTML=[["tonight",tr("☾ tonight")],["moments",tr("✦ moments")],["wrapped","✿ wrapped"],["backup","♡ backup"]].map(t=>`<button data-a="tab" data-v="${t[0]}" class="${tab===t[0]?"on":""}">${t[1]}</button>`).join("");
   let h="";
-  if(tab==="tonight")h=`<h1>tonight</h1>`+dateBar()+A.map(section).join("");
-  if(tab==="moments")h=`<h1>moments</h1><p class="hint">Tap + whenever something happens. It gets saved on the date shown below.</p>`+dateBar()+B.map(section).join("");
+  if(tab==="tonight")h=`<h1>${tr("tonight")}</h1>`+dateBar()+A.map(section).join("");
+  if(tab==="moments")h=`<h1>${tr("moments")}</h1><p class="hint">${tr("Tap + whenever something happens. It gets saved on the date shown below.")}</p>`+dateBar()+B.map(section).join("");
   if(tab==="wrapped")h=wrapped();
-  if(tab==="backup")h=`<h1>backup</h1><div class="sec"><p>Your data lives only in this browser on this device. Download a backup now and then, especially before clearing browser data!</p><button class="sm" data-a="export">Download backup</button> <label class="sm" style="display:inline-block">Restore backup<input type="file" accept=".json" data-a="import" hidden></label><p class="hint" style="margin-top:12px">Days logged so far: ${Object.keys(data).length}</p></div>`;
-  $("#app").innerHTML=h;
+  if(tab==="backup")h=`<h1>backup</h1><div class="sec"><p>${tr("Your data lives only in this browser on this device. Download a backup now and then, especially before clearing browser data!")}</p><button class="sm" data-a="export">${tr("Download backup")}</button> <label class="sm" style="display:inline-block">${tr("Restore backup")}<input type="file" accept=".json" data-a="import" hidden></label><p class="hint" style="margin-top:12px">${tr("Days logged so far:")} ${Object.keys(data).length}</p></div>`;
+  $("#app").innerHTML=langBar()+h;
 }
 // ====== WRAPPED ======
 function wrapped(){
   const now=new Date(),years=[...new Set([2027,now.getFullYear(),...Object.keys(data).map(d=>+d.slice(0,4))])].sort();
   if(!ws.y){ws.y=years.includes(now.getFullYear())?now.getFullYear():2027;ws.m=now.getFullYear()===ws.y?now.getMonth()+1:0}
-  const sel=`<div class="sel"><select data-a="wy">${years.map(y=>`<option ${y===ws.y?"selected":""}>${y}</option>`).join("")}</select><select data-a="wm"><option value="0">Whole year</option>${MON.map((m,i)=>`<option value="${i+1}" ${ws.m===i+1?"selected":""}>${m}</option>`).join("")}</select></div>`;
+  const sel=`<div class="sel"><select data-a="wy">${years.map(y=>`<option ${y===ws.y?"selected":""}>${y}</option>`).join("")}</select><select data-a="wm"><option value="0">${tr("Whole year")}</option>${MONL().map((m,i)=>`<option value="${i+1}" ${ws.m===i+1?"selected":""}>${m}</option>`).join("")}</select></div>`;
   const pre=ws.y+(ws.m?"-"+String(ws.m).padStart(2,"0"):"");
   const days=Object.keys(data).filter(d=>d.startsWith(pre)).sort();
-  const name=(ws.m?MON[ws.m-1]+" ":"")+ws.y;
-  if(!days.length)return`<h1>wrapped</h1>`+sel+`<div class="empty">Nothing logged for ${name} yet.<br>Fill in a few evenings first!</div>`;
+  const name=(ws.m?MONL()[ws.m-1]+" ":"")+ws.y;
+  if(!days.length)return`<h1>wrapped</h1>`+sel+`<div class="empty">${lang==="de"?`Für ${name} wurde noch nichts geloggt.<br>Füll erst ein paar Abende aus!`:`Nothing logged for ${name} yet.<br>Fill in a few evenings first!`}</div>`;
   const S=id=>days.reduce((a,d)=>a+(+data[d][id]||0),0);
   const C=id=>days.filter(d=>data[d][id]).length;
   const U=id=>{const m=new Map();days.forEach(d=>(data[d][id]||[]).forEach(n=>m.set(n.trim().toLowerCase(),n.trim())));return[...m.values()]};
@@ -166,7 +211,7 @@ function wrapped(){
   const hl=days.filter(d=>data[d].high).sort((a,b)=>(data[b].mood||0)-(data[a].mood||0)).slice(0,4);
   const dates=S("d1")+S("d2")+S("d3")+S("dx");
   const sl_=[
-  ["✨",name+" wrapped",days.length,"days logged",[["Longest logging streak",best+" days"],["Average mood",avg(moods)+"/10"]]],
+  ["✨",name+" wrapped",days.length,"days logged",[["Longest logging streak",best+" "+tr("days")],["Average mood",avg(moods)+"/10"]]],
   ["🧠","Your mood",avg(moods),"average mood out of 10",[["Happy days",C("happy")],["Okay days",C("ok")],["Sad days",C("sad")],["Lonely days",C("lonely")],["Confident days",C("confident")],["Days at peace",C("peace")],["Ridiculously good days",C("greatday")],["Times I cried",S("cried")],["Times I put myself first",S("first")],["Best mood day",bestDay?bestDay.split("-").reverse().join(".")+" ("+data[bestDay].mood+"/10)":0]]],
   ["❤️","Love life",dates,"dates in total",[["Crushes",S("crush")],["First dates",S("d1")],["Second dates",S("d2")],["Third dates",S("d3")],["Kisses",S("kiss")],["Kissed someone new",S("kissnew")],["Times I flirted",S("flirt")],["New people met",S("newppl")],["Relationships started",S("relstart")],["Heartbreaks",S("heartbreak")]]],
   ["🏃","Body & energy",S("gym")+S("run")+S("sport"),"workout sessions",[["Gym",S("gym")],["Runs",S("run")],["Walks",S("walk")],["Other sports",S("sport")],["Ergo exercises",S("ergo")],["Physio exercises",S("physio")],["Average sleep",avg(sl)+" h"],["Nights with 7h+",sl.filter(x=>x>=7).length],["Water days",C("water")],["Vitamin days",C("vit")],["Energetic days",C("energetic")],["Sick days",C("sick")],["Days I went outside",C("outside")]]],
@@ -182,13 +227,14 @@ function wrapped(){
   const total=sl_.length+1;
   let stage;
   if(ws.i<sl_.length){const s=sl_[ws.i];
-    stage=`<div class="stage g${ws.i%6}" data-a="next"><h3>${s[0]} ${s[1]}</h3><p class="big">${s[2]}</p><p class="bl">${s[3]}</p>${s[4].filter(r=>r[1]!==0&&r[1]!=="0"&&r[1]!=="–"&&r[1]!=="").map(r=>`<div class="st"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("")}</div>`}
-  else stage=`<div class="stage g0" data-a="next"><h3>🌟 Highlights of ${name}</h3>${hl.length?hl.map(d=>`<p class="hl">${esc(data[d].high)}<br><small>${d.split("-").reverse().join(".")}</small></p>`).join(""):'<p class="bl">No highlights written yet.</p>'}<p class="bl" style="margin-top:14px">That’s your ${ws.m?"month":"year"}. 💜</p></div>`;
-  return`<h1>wrapped</h1>`+sel+`<div class="dots">${Array.from({length:total},(_,i)=>`<i class="${i<=ws.i?"on":""}"></i>`).join("")}</div>`+stage+`<div class="pn"><button data-a="prevs">‹ Back</button><button data-a="next">Next ›</button></div>`;
+    stage=`<div class="stage g${ws.i%6}" data-a="next"><h3>${s[0]} ${tr(s[1])}</h3><p class="big">${s[2]}</p><p class="bl">${tr(s[3])}</p>${s[4].filter(r=>r[1]!==0&&r[1]!=="0"&&r[1]!=="–"&&r[1]!=="").map(r=>`<div class="st"><span>${tr(r[0])}</span><b>${esc(r[1])}</b></div>`).join("")}</div>`}
+  else stage=`<div class="stage g0" data-a="next"><h3>🌟 ${lang==="de"?"Highlights von":"Highlights of"} ${name}</h3>${hl.length?hl.map(d=>`<p class="hl">${esc(data[d].high)}<br><small>${d.split("-").reverse().join(".")}</small></p>`).join(""):'<p class="bl">${tr("No highlights written yet.")}</p>'}<p class="bl" style="margin-top:14px">${lang==="de"?(ws.m?"Das war dein Monat.":"Das war dein Jahr."):(ws.m?"That’s your month.":"That’s your year.")} 💜</p></div>`;
+  return`<h1>wrapped</h1>`+sel+`<div class="dots">${Array.from({length:total},(_,i)=>`<i class="${i<=ws.i?"on":""}"></i>`).join("")}</div>`+stage+`<div class="pn"><button data-a="prevs">${tr("‹ Back")}</button><button data-a="next">${tr("Next ›")}</button></div>`;
 }
 // ====== EVENTS ======
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,k=b.dataset.k;
+  if(a==="lang"){lang=b.dataset.v;try{localStorage.setItem("thatsmyyear-lang",lang)}catch(x){}document.documentElement.lang=lang;render();return}
   if(["tick","inc","dec","where","rmlist"].includes(a)){
     if(a==="tick")set(k,get(k)?0:1);
     if(a==="inc"){if((get(k)||0)<+b.dataset.max)set(k,(get(k)||0)+1)}
@@ -211,7 +257,7 @@ document.addEventListener("change",e=>{
   if(a==="text")set(k,t.value.trim());
   if(a==="wy"){ws.y=+t.value;ws.i=0;render()}
   if(a==="wm"){ws.m=+t.value;ws.i=0;render()}
-  if(a==="import"&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d!=="object")throw 0;if(confirm("Replace all current data with this backup?")){data=d;save();render();alert("Restored!")}}catch(x){alert("That file doesn’t look like a backup.")}};r.readAsText(t.files[0])}
+  if(a==="import"&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d!=="object")throw 0;if(confirm(tr("Replace all current data with this backup?"))){data=d;save();render();alert(tr("Restored!"))}}catch(x){alert(tr("That file doesn’t look like a backup."))}};r.readAsText(t.files[0])}
 });
 document.addEventListener("input",e=>{
   const t=e.target;if(t.dataset.a==="mood"){set(t.dataset.k,+t.value);const m=$("#mv");if(m)m.textContent=t.value}

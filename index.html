@@ -68,6 +68,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hl{font-family:"Instrument Serif",Georgia,serif;font-size:23px;line-height:1.2;margin:12px 0;padding-left:14px;border-left:2px solid #3d2b3d}
 .hl small{font-family:"DM Sans",system-ui,sans-serif;font-size:13px;opacity:.7}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}
+.vibe{font-family:"Instrument Serif",Georgia,serif;font-size:23px;line-height:1.2;margin:0 0 18px}
 .lang{display:flex;justify-content:flex-end;gap:4px}
 .lang button{padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px;color:var(--mut)}
 .lang button.on{background:var(--rose);border-color:var(--rose);color:#3d2b3d;font-weight:500}
@@ -84,40 +85,40 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 const A=[
 ["🧠 Mood & feelings","mood:Mood today:m|happy:Happy day:c|ok:Okay day:c|sad:Sad day:c|lonely:Lonely:c|confident:Confident:c|peace:Genuinely at peace:c|energetic:Energetic:c|greatday:Ridiculously good day:c|cried:Times I cried:n|first:Times I put myself first:n"],
 ["🏃 Body","sleep:Hours of sleep:h|vit:Took vitamins:c|water:Drank enough water:c|stretch:Stretched:c|outside:Went outside:c|sick:Sick day:c|gym:Gym visits:n|run:Runs:n|walk:Walks:n|sport:Other sports sessions:n|ergo:Ergo exercises:n|physio:Physio exercises:n"],
-["🧹 Home & habits","clean:Apartment clean tonight:c|bed:Made my bed:c|journal:Journaled:c|skin:Skincare:c|noscroll:Avoided scrolling:c|todo:Finished my to-do list:c|proc:Did something I procrastinated:c|read:Read today:c|laundry:Laundry loads:n:3|cleaned:Times I cleaned:n|transit:Public transport rides:n|late:Times I was late:n"],
-["🏡 Where was I today?","where:Pick one:w|elsewhere:Slept somewhere else:c|daytrip:Day trip:c"],
-["☕ Food & drinks","cafe:Café visits:n|coffee:Coffees:n|eltony:ElTonys:n|eatout:Ate out:n|order:Ordered food:n|cook:Cooked for myself:n|newrecipe:New recipes:n|newrest:New restaurants:n|newfood:New foods:n"],
+["🧹 Home & habits","clean:Apartment clean tonight:c|bed:Made my bed:c|shower:Showered:c|journal:Journaled:c|skin:Skincare:c|noscroll:Avoided scrolling:c|todo:Finished my to-do list:c|proc:Did something I procrastinated:c|read:Read today:c|laundry:Laundry loads:n:3|cleaned:Times I cleaned:n|transit:Public transport rides:n|late:Times I was late:n"],
+["🏡 Where was I today? (multiple possible)","where:Pick one:w|elsewhere:Slept somewhere else:c|daytrip:Day trip:c"],
+["☕ Food & drinks","coffee:Coffees:n|eltony:ElTonys:n|alcohol:Alcohol:n|cafe:Café visits:n|eatout:Ate out:n|order:Ordered food:n|cook:Cooked for myself:n|newrecipe:New recipes:n|newrest:New restaurants:n|newfood:New foods:n"],
 ["💸 Money & shopping","nospend:No-spend day:c|finresp:Financially responsible decisions:n|impulse:Impulse purchases:n|online:Online orders:n|clothes:Clothes bought:n|parcel:Parcels received 📦:n"],
 ["📝 Daily diary","high:Today’s highlight:t|low:Today’s lowlight:t"]
 ];
 const B=[
-["❤️ Love & dating","crush:New crush:c|flirt:Flirted:c|d1:First date:c|d2:Second date:c|d3:Third date:c|dx:Another date (4th+):c|kissnew:Kissed someone new:c|relstart:Relationship started:c|heartbreak:Heartbreak:c|newppl:New people met:n|kiss:Kisses:n"],
-["🫂 Friends & family","fam:Saw my family:c|bff:Saw my best friend:c|friends:Met other friends:c|girls:Girls’ night:c|famgath:Family gathering:c|newfriend:New friendship:c|party:Party:c|bday:Birthday celebrated:c|hosted:Hosted someone:c|deep:Deep conversation:c"],
-["🎬 Entertainment","movie:Movies watched:n|series:Series watched:n|book:Books finished:n|concert:Concerts:n|festival:Festivals:n|hobby:New hobbies tried:n"],
+["❤️ Love & dating","crush:New crush:c|flirt:Flirted:c|trymeet:Tried to meet someone new:c|d1:First date:c|d2:Second date:c|d3:Third date:c|dx:Another date (4th+):c|kissnew:Kiss:c|relstart:Relationship started:c|heartbreak:Heartbreak:c|newppl:New people met:n"],
+["🫂 Friends & family","fam:Saw my family:c|bff:Saw my best friend:c|projx:Project X:c|friends:Met other friends:c|girls:Girls’ night:c|famgath:Family gathering:c|newfriend:New friendship:c|party:Party:c|bday:Birthday celebrated:c|hosted:Hosted someone:c|deep:Deep conversation:c"],
+["🎬 Entertainment","movie:Times I watched a movie:n|series:Times I watched a series:n|concert:Concerts:n|festival:Festivals:n|hobby:New hobbies tried:n"],
 ["🌍 Adventures","city:Cities visited:n|country:Countries visited:n|weekend:Weekend trips:n|flight:Flights:n|newplace:New places discovered:n|spont:Spontaneous activities:n|scary:Scary things I did:n|yes:Said yes to something unexpected:n|firsttime:First-time experiences:n|comfort:Outside my comfort zone:n|sunset:Sunsets watched:n|swim:Times I went swimming:n|view:Beautiful views found:n"],
 ["🤪 Chaos","embarrass:Embarrassed myself:n|lateup:Stayed up way too late:n|dance:Danced alone:n|cryfunny:Cried over something ridiculous:n|exist:Existential crises:n|never:Said «I’m never doing that again»:n"]
 ];
-const WHERE=["Home","Parents","Friends","Holiday","Other"];
+const WHERE=["Home","Parents","Friends","Office","Holiday","Other"];
 // ====== LANGUAGE (EN / DE) ======
 const MON_DE=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 let lang="en";
 try{lang=localStorage.getItem("thatsmyyear-lang")||""}catch(e){}
 if(lang!=="en"&&lang!=="de")lang=(navigator.language||"en").toLowerCase().startsWith("de")?"de":"en";
 document.documentElement.lang=lang;
-const DEID={mood:"Stimmung heute",happy:"Glücklicher Tag",ok:"Ganz okayer Tag",sad:"Trauriger Tag",lonely:"Einsam",confident:"Selbstbewusst",peace:"Richtig im Frieden mit mir",energetic:"Energiegeladen",greatday:"Absurd guter Tag",cried:"Mal geweint",first:"Mal an mich selbst gedacht",
+const DEID={trymeet:"Versucht, jemand Neuen kennenzulernen",projx:"Project X",shower:"Geduscht",alcohol:"Alkohol",mood:"Stimmung heute",happy:"Glücklicher Tag",ok:"Ganz okayer Tag",sad:"Trauriger Tag",lonely:"Einsam",confident:"Selbstbewusst",peace:"Richtig im Frieden mit mir",energetic:"Energiegeladen",greatday:"Absurd guter Tag",cried:"Mal geweint",first:"Mal an mich selbst gedacht",
 sleep:"Stunden Schlaf",vit:"Vitamine genommen",water:"Genug Wasser getrunken",stretch:"Gedehnt",outside:"War draussen",sick:"Krank",gym:"Gym-Besuche",run:"Läufe",walk:"Spaziergänge",sport:"Andere Sporteinheiten",ergo:"Ergo-Übungen",physio:"Physio-Übungen",
 clean:"Wohnung heute Abend sauber",bed:"Bett gemacht",journal:"Tagebuch geschrieben",skin:"Hautpflege",noscroll:"Scrollen vermieden",todo:"To-do-Liste abgehakt",proc:"Etwas Aufgeschobenes erledigt",read:"Heute gelesen",laundry:"Wäscheladungen",cleaned:"Mal geputzt",transit:"ÖV-Fahrten",late:"Mal zu spät gekommen",
 where:"Such eins aus",elsewhere:"Woanders geschlafen",daytrip:"Tagesausflug",
 cafe:"Café-Besuche",coffee:"Kaffees",eltony:"ElTonys",eatout:"Auswärts gegessen",order:"Essen bestellt",cook:"Für mich gekocht",newrecipe:"Neue Rezepte",newrest:"Neue Restaurants",newfood:"Neues Essen probiert",
 nospend:"No-Spend-Tag",finresp:"Finanziell vernünftige Entscheidungen",impulse:"Impulskäufe",online:"Online-Bestellungen",clothes:"Kleider gekauft",parcel:"Pakete erhalten 📦",high:"Highlight des Tages",low:"Lowlight des Tages",
-crush:"Neuer Crush",flirt:"Geflirtet",d1:"Erstes Date",d2:"Zweites Date",d3:"Drittes Date",dx:"Weiteres Date (4.+)",kissnew:"Jemand Neuen geküsst",relstart:"Beziehung gestartet",heartbreak:"Liebeskummer",newppl:"Neue Leute kennengelernt",kiss:"Küsse",
+crush:"Neuer Crush",flirt:"Geflirtet",d1:"Erstes Date",d2:"Zweites Date",d3:"Drittes Date",dx:"Weiteres Date (4.+)",kissnew:"Kuss",relstart:"Beziehung gestartet",heartbreak:"Liebeskummer",newppl:"Neue Leute kennengelernt",kiss:"Küsse",
 fam:"Familie gesehen",bff:"Beste:n Freund:in gesehen",friends:"Andere Freund:innen getroffen",girls:"Girls’ Night",famgath:"Familientreffen",newfriend:"Neue Freundschaft",party:"Party",bday:"Geburtstag gefeiert",hosted:"Gäste gehabt",deep:"Tiefes Gespräch",
-movie:"Filme geschaut",series:"Serien geschaut",book:"Bücher fertig gelesen",concert:"Konzerte",festival:"Festivals",hobby:"Neue Hobbys ausprobiert",
+movie:"Mal einen Film geschaut",series:"Mal eine Serie geschaut",concert:"Konzerte",festival:"Festivals",hobby:"Neue Hobbys ausprobiert",
 city:"Besuchte Städte",country:"Besuchte Länder",weekend:"Wochenendtrips",flight:"Flüge",newplace:"Neue Orte entdeckt",spont:"Spontane Aktivitäten",scary:"Beängstigende Dinge getan",yes:"Ja gesagt zu etwas Unerwartetem",firsttime:"Erste Male erlebt",comfort:"Ausserhalb der Komfortzone",sunset:"Sonnenuntergänge geschaut",swim:"Mal schwimmen gewesen",view:"Schöne Aussichten entdeckt",
 embarrass:"Mich blamiert",lateup:"Viel zu lange aufgeblieben",dance:"Allein getanzt",cryfunny:"Wegen etwas Lächerlichem geweint",exist:"Existenzkrisen",never:"«Das mach ich nie wieder» gesagt"};
-const DE={"☾ tonight":"☾ heute","✦ moments":"✦ momente","tonight":"heute","moments":"momente","Today":"Heute","not set":"nicht gesetzt","e.g. 7.5":"z. B. 7.5",
-"Home":"Zuhause","Parents":"Eltern","Friends":"Freund:innen","Holiday":"Ferien","Other":"Anderes",
-"🧠 Mood & feelings":"🧠 Stimmung & Gefühle","🏃 Body":"🏃 Körper","🧹 Home & habits":"🧹 Zuhause & Gewohnheiten","🏡 Where was I today?":"🏡 Wo war ich heute?","☕ Food & drinks":"☕ Essen & Trinken","💸 Money & shopping":"💸 Geld & Shopping","📝 Daily diary":"📝 Tagebuch",
+const DE={"Further dates":"Weitere Dates","Tried to meet someone new":"Versucht, Neue kennenzulernen","Times watched a movie":"Mal Film geschaut","Times watched a series":"Mal Serie geschaut","watch sessions":"Mal geschaut","Project X":"Project X","At the office":"Im Büro","Showered days":"Dusch-Tage","Alcohol":"Alkohol","☾ tonight":"☾ heute","✦ moments":"✦ momente","tonight":"heute","moments":"momente","Today":"Heute","not set":"nicht gesetzt","e.g. 7.5":"z. B. 7.5",
+"Home":"Zuhause","Parents":"Eltern","Friends":"Freund:innen","Holiday":"Ferien","Other":"Anderes","Office":"Büro",
+"🧠 Mood & feelings":"🧠 Stimmung & Gefühle","🏃 Body":"🏃 Körper","🧹 Home & habits":"🧹 Zuhause & Gewohnheiten","🏡 Where was I today? (multiple possible)":"🏡 Wo war ich heute? (mehrere möglich)","☕ Food & drinks":"☕ Essen & Trinken","💸 Money & shopping":"💸 Geld & Shopping","📝 Daily diary":"📝 Tagebuch",
 "❤️ Love & dating":"❤️ Liebe & Dating","🫂 Friends & family":"🫂 Freund:innen & Familie","🎬 Entertainment":"🎬 Unterhaltung","🌍 Adventures":"🌍 Abenteuer","🤪 Chaos":"🤪 Chaos",
 "Tap + whenever something happens. It gets saved on the date shown below.":"Tippe auf +, sobald etwas passiert. Es wird am angezeigten Datum gespeichert.",
 "Your data lives only in this browser on this device. Download a backup now and then, especially before clearing browser data!":"Deine Daten leben nur in diesem Browser auf diesem Gerät. Lade ab und zu ein Backup herunter, vor allem bevor du Browserdaten löschst!",
@@ -172,7 +173,7 @@ function section(s){
     if(it.type==="n")h+=`<div class="row"><span>${esc(L(it))}</span><div class="ctr"><button ${k} data-a="dec" aria-label="less">−</button><b class="${v?"":"z"}">${v||0}</b><button ${k} data-a="inc" data-max="${it.max}" aria-label="more">+</button></div></div>`;
     if(it.type==="m")h+=`<label class="lbl">${esc(L(it))}: <b id="mv">${v||tr("not set")}</b>${v?"/10":""}</label><input type="range" min="1" max="10" value="${v||5}" ${k} data-a="mood" style="width:100%;accent-color:var(--rose)">`;
     if(it.type==="h")h+=`<label class="lbl">${esc(L(it))}</label><input class="fld" type="number" step="0.5" min="0" max="24" inputmode="decimal" value="${v||""}" ${k} data-a="num" placeholder="${tr("e.g. 7.5")}">`;
-    if(it.type==="w")h+=`<div class="chips">${WHERE.map(w=>`<button class="chip${v===w?" on":""}" ${k} data-a="where" data-v="${w}">${tr(w)}</button>`).join("")}</div>`;
+    if(it.type==="w")h+=`<div class="chips">${WHERE.map(w=>`<button class="chip${[].concat(v||[]).includes(w)?" on":""}" ${k} data-a="where" data-v="${w}">${tr(w)}</button>`).join("")}</div>`;
     if(it.type==="t")h+=`<label class="lbl">${esc(L(it))}</label><textarea class="fld" rows="2" ${k} data-a="text">${esc(v||"")}</textarea>`;
     if(it.type==="l")h+=`<label class="lbl">${esc(L(it))}</label><div class="chips">${(v||[]).map((n,i)=>`<button class="chip on" ${k} data-a="rmlist" data-i="${i}">${esc(n)} ✕</button>`).join("")}</div><input class="fld" ${k} data-a="addlist" placeholder="Type a name and press enter">`;
   });
@@ -191,44 +192,137 @@ function render(){
   $("#app").innerHTML=langBar()+h;
 }
 // ====== WRAPPED ======
+function calc(pre){
+  const IDS=[...A,...B].flatMap(x=>parse(x[1])).filter(i=>"cn".includes(i.type)).map(i=>i.id);
+  const days=Object.keys(data).filter(d=>d.startsWith(pre)).sort();
+  const S=id=>days.reduce((a,d)=>a+(+data[d][id]||0),0);
+  const M={days:days.length,list:days};
+  IDS.forEach(id=>M[id]=S(id));
+  WHERE.forEach(w=>M["w"+w]=days.filter(d=>[].concat(data[d].where||[]).includes(w)).length);
+  const moods=days.map(d=>data[d].mood).filter(Boolean),sl=days.map(d=>+data[d].sleep).filter(Boolean);
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+  M.moodN=moods.length;M.moodAvg=avg(moods);M.sleepAvg=avg(sl);M.sleep7=sl.filter(x=>x>=7).length;
+  let best=0,run=0,prev=null;
+  days.forEach(d=>{const t=new Date(d+"T12:00:00");run=prev&&Math.round((t-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=t});
+  M.streak=best;
+  M.bestDay=days.filter(d=>data[d].mood).sort((a,b)=>data[b].mood-data[a].mood)[0];
+  M.dates=M.d1+M.d2+M.d3+M.dx;M.workouts=M.gym+M.run+M.sport;M.exer=M.ergo+M.physio;M.sessions=M.movie+M.series;
+  M.adv=M.city+M.country+M.weekend+M.flight+M.newplace+M.spont+M.scary+M.yes+M.firsttime+M.comfort;
+  M.soc=M.fam+M.bff+M.friends+M.projx+M.girls+M.famgath;
+  M.habits=M.bed+M.shower+M.journal+M.skin+M.noscroll+M.clean+M.todo;
+  M.chaos=M.embarrass+M.lateup+M.dance+M.cryfunny+M.exist+M.never;
+  return M;
+}
 function wrapped(){
   const now=new Date(),years=[...new Set([2027,now.getFullYear(),...Object.keys(data).map(d=>+d.slice(0,4))])].sort();
   if(!ws.y){ws.y=years.includes(now.getFullYear())?now.getFullYear():2027;ws.m=now.getFullYear()===ws.y?now.getMonth()+1:0}
   const sel=`<div class="sel"><select data-a="wy">${years.map(y=>`<option ${y===ws.y?"selected":""}>${y}</option>`).join("")}</select><select data-a="wm"><option value="0">${tr("Whole year")}</option>${MONL().map((m,i)=>`<option value="${i+1}" ${ws.m===i+1?"selected":""}>${m}</option>`).join("")}</select></div>`;
   const pre=ws.y+(ws.m?"-"+String(ws.m).padStart(2,"0"):"");
-  const days=Object.keys(data).filter(d=>d.startsWith(pre)).sort();
   const name=(ws.m?MONL()[ws.m-1]+" ":"")+ws.y;
-  if(!days.length)return`<h1>wrapped</h1>`+sel+`<div class="empty">${lang==="de"?`Für ${name} wurde noch nichts geloggt.<br>Füll erst ein paar Abende aus!`:`Nothing logged for ${name} yet.<br>Fill in a few evenings first!`}</div>`;
-  const S=id=>days.reduce((a,d)=>a+(+data[d][id]||0),0);
-  const C=id=>days.filter(d=>data[d][id]).length;
-  const U=id=>{const m=new Map();days.forEach(d=>(data[d][id]||[]).forEach(n=>m.set(n.trim().toLowerCase(),n.trim())));return[...m.values()]};
-  const moods=days.map(d=>data[d].mood).filter(Boolean),sl=days.map(d=>+data[d].sleep).filter(Boolean);
-  const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):"–";
-  const W=w=>days.filter(d=>data[d].where===w).length;
-  let best=0,run=0,prev=null;
-  days.forEach(d=>{const t=new Date(d+"T12:00:00");run=prev&&Math.round((t-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=t});
-  const bestDay=days.filter(d=>data[d].mood).sort((a,b)=>data[b].mood-data[a].mood)[0];
-  const hl=days.filter(d=>data[d].high).sort((a,b)=>(data[b].mood||0)-(data[a].mood||0)).slice(0,4);
-  const dates=S("d1")+S("d2")+S("d3")+S("dx");
+  const M=calc(pre);
+  if(!M.days)return`<h1>wrapped</h1>`+sel+`<div class="empty">${lang==="de"?`Für ${name} wurde noch nichts geloggt.<br>Füll erst ein paar Abende aus!`:`Nothing logged for ${name} yet.<br>Fill in a few evenings first!`}</div>`;
+  // previous month (or previous year) for comparisons
+  let pm=ws.m-1,py=ws.y;if(ws.m&&pm<1){pm=12;py--}
+  const P=calc(ws.m?py+"-"+String(pm).padStart(2,"0"):String(ws.y-1));
+  const HP=P.days>=5&&M.days>=5;
+  const X=(a,b)=>lang==="de"?b:a;
+  const PN=ws.m?X("last month","letztem Monat"):X("last year","letztem Jahr");
+  const PNs=ws.m?"im letzten Monat":"im letzten Jahr";
+  const cap=q=>q.charAt(0).toUpperCase()+q.slice(1);
+  const V=(...a)=>a.filter(Boolean).join(" ");
+  const f1=x=>x.toFixed(1);
+  const rt=(m,k)=>m.days?m[k]/m.days:0;
+  const vs=items=>{
+    if(!HP)return"";
+    let top=null,tv=0;
+    items.forEach(it=>{const a=rt(M,it[0]),b=rt(P,it[0]);if(!a&&!b)return;const r=b?a/b-1:9;if(!top||Math.abs(r)>Math.abs(tv)){top=it;tv=r}});
+    if(!top)return"";
+    const en=top[1],de=top[2],pc=Math.round(Math.abs(tv)*100);
+    if(tv>=9)return X(`New vs ${PN}: ${en} showed up! 🎉`,`Neu gegenüber ${PN}: ${de} sind dabei! 🎉`);
+    if(tv>=.25)return X(`${cap(en)}: +${pc}% vs ${PN}. You’re levelling up! 🚀`,`${de}: +${pc} % gegenüber ${PN}. Du legst richtig nach! 🚀`);
+    if(tv<=-.25)return X(`${cap(en)}: −${pc}% vs ${PN}. Totally fine, every phase has its purpose 🌱`,`${de}: −${pc} % gegenüber ${PN}. Völlig okay, jede Phase hat ihren Sinn 🌱`);
+    return X(`${cap(en)}: steady vs ${PN}. Consistency looks good on you 😌`,`${de}: stabil gegenüber ${PN}. Konstanz steht dir 😌`);
+  };
+  const mc=()=>{
+    if(!HP||!M.moodN||!P.moodN)return"";const d=M.moodAvg-P.moodAvg;
+    if(d>=.5)return X(`+${f1(d)} mood points vs ${PN}. The glow-up is REAL ✨`,`+${f1(d)} Stimmungspunkte gegenüber ${PN}. Das Glow-up ist REAL ✨`);
+    if(d<=-.5)return X(`${f1(d)} vs ${PN}. Dips happen. You’re still here and still logging, that’s strength 💪`,`${f1(d)} gegenüber ${PN}. Tiefs gehören dazu. Du bist trotzdem hier und loggst weiter, das ist Stärke 💪`);
+    return X(`Basically the same vibe as ${PN}. Stable queen 👑`,`Fast derselbe Vibe wie ${PNs}. Stabile Queen 👑`);
+  };
+  const ma=M.moodAvg,m1=f1(ma);
+  const moodBase=!M.moodN?"":ma>=8?X(`Mood average ${m1}/10?! You’re literally glowing ✨`,`Stimmungsschnitt ${m1}/10?! Du strahlst einfach ✨`)
+    :ma>=6.5?X(`${m1}/10 on average. Solid vibes, main character energy loading… 😎`,`${m1}/10 im Schnitt. Solide Vibes, Main-Character-Energie wird geladen… 😎`)
+    :ma>=5?X(`${m1}/10: a mixed bag, but you showed up and logged it. That counts 💪`,`${m1}/10: ein gemischter Mix, aber du bist drangeblieben. Das zählt 💪`)
+    :X(`${m1}/10: rough stretch. You still checked in with yourself and that’s big. Be extra gentle with yourself 🫶`,`${m1}/10: eine harte Phase. Du hast trotzdem bei dir eingecheckt und das ist gross. Sei extra lieb zu dir 🫶`);
+  const moodX=M.greatday>0?X(`${M.greatday}× a ridiculously good day. Screenshot those memories! 📸`,`${M.greatday}× ein absurd guter Tag. Speicher dir diese Erinnerungen ab! 📸`)
+    :M.happy>M.sad?X("More happy than sad days. Team you is winning 🏆","Mehr glückliche als traurige Tage. Team du gewinnt 🏆"):"";
+  const loveBase=M.dates>=4?X(`${M.dates} dates?! Dating queen era, absolutely iconic 👑💘`,`${M.dates} Dates?! Dating-Queen-Era, einfach iconic 👑💘`)
+    :M.dates>=1?X(`${M.dates}× out on a date. You put yourself out there and that’s hot 💘`,`${M.dates}× auf einem Date. Du gehst raus und probierst was aus, das ist stark 💘`)
+    :M.crush+M.flirt>0?X("No dates yet, but flirting and crushes? Chef’s kiss. The plot is building 🍿","Noch keine Dates, aber Flirten und Crushes? Chef’s Kiss. Die Story baut sich auf 🍿")
+    :X("A quiet month on the love front. Self-love era, and that’s powerful too 💅","Ruhiger Monat in Sachen Liebe. Self-Love-Era, und das ist auch richtig stark 💅");
+  const loveX=M.heartbreak>0?X("Heartbreak happened… and you’re still glowing. Resilience level: unreal ❤️‍🩹","Liebeskummer war dabei … und du strahlst trotzdem. Resilienz-Level: unreal ❤️‍🩹")
+    :M.kissnew>0?X(`${M.kissnew}× a kiss. Mwah 💋`,`${M.kissnew}× ein Kuss. Mwah 💋`)
+    :M.trymeet>=3?X(`You tried to meet someone new ${M.trymeet}×. Brave and bold, that’s how stories start ✨`,`Du hast ${M.trymeet}× versucht, jemand Neuen kennenzulernen. Mutig, so fangen Geschichten an ✨`):"";
+  const exer=M.exer>0?X(`${M.exer} ergo/physio sessions: doing the boring-but-important stuff is peak self-care 🫶`,`${M.exer} Ergo-/Physio-Übungen: das Unspektakuläre durchziehen ist Self-Care pur 🫶`):"";
+  const bodyBase=M.workouts>=12?X(`${M.workouts} workouts?! Absolute machine 🔥`,`${M.workouts} Workouts?! Absolute Maschine 🔥`)
+    :M.workouts>=4?X(`${M.workouts} workouts. Your body is saying thank you 💪`,`${M.workouts} Workouts. Dein Körper sagt Danke 💪`)
+    :X("Workouts were low-key this time. Walks, stretching and rest days count too 🌿","Sport war diesmal entspannt. Spaziergänge, Dehnen und Pausen zählen auch 🌿");
+  const sleepX=M.sleepAvg>=7.5?X(`Sleep average ${f1(M.sleepAvg)} h. Sleeping beauty vibes 😴✨`,`Schlafschnitt ${f1(M.sleepAvg)} h. Dornröschen-Vibes 😴✨`)
+    :M.sleepAvg>0&&M.sleepAvg<6.5?X(`Only ${f1(M.sleepAvg)} h of sleep on average. Maybe tuck yourself in earlier next time 🌙`,`Nur ${f1(M.sleepAvg)} h Schlaf im Schnitt. Vielleicht nächstes Mal früher ins Bett 🌙`):"";
+  const foodBase=M.coffee>=20?X(`${M.coffee} coffees. You’re basically powered by caffeine ☕⚡`,`${M.coffee} Kaffees. Du läufst quasi mit Koffein ☕⚡`)
+    :M.coffee>=5?X(`${M.coffee} coffees. A well-caffeinated queen ☕`,`${M.coffee} Kaffees. Eine gut koffeinierte Queen ☕`)
+    :X("Light on the coffee this time. Hydrated and happy? 💧","Diesmal wenig Kaffee. Hydriert und happy? 💧");
+  const foodX=M.cafe>=5?X(`${M.cafe} café visits. The café is basically your second living room 🥐`,`${M.cafe} Café-Besuche. Das Café ist quasi dein zweites Wohnzimmer 🥐`)
+    :M.cook>M.order&&M.cook>0?X(`Cooked ${M.cook}× vs ${M.order}× ordered. Chef mode activated 👩‍🍳`,`${M.cook}× gekocht gegenüber ${M.order}× bestellt. Chef-Modus aktiviert 👩‍🍳`):"";
+  const entBase=M.sessions>=15?X(`${M.sessions} watch sessions. Cozy couch queen, no notes 🛋️🍿`,`${M.sessions}× geschaut. Cozy Couch-Queen, keine Anmerkungen 🛋️🍿`)
+    :M.sessions>=1?X(`${M.sessions}× movies and series. Good taste, good vibes 🎬`,`${M.sessions}× Filme und Serien. Guter Geschmack, gute Vibes 🎬`)
+    :X("Barely any screen time logged. You were out living your life ✨","Kaum Bildschirmzeit geloggt. Du hast draussen dein Leben gelebt ✨");
+  const entX=M.read>=10?X(`Read on ${M.read} days. Big brain energy 📚`,`An ${M.read} Tagen gelesen. Big-Brain-Energie 📚`)
+    :M.concert+M.festival>0?X(`${M.concert+M.festival} concerts and festivals. Live music girlie! 🎶`,`${M.concert+M.festival} Konzerte und Festivals. Live-Musik-Girlie! 🎶`):"";
+  const advBase=M.adv>=15?X("SO many adventures! Explorer mode: ON 🌍🔥","SO viele Abenteuer! Explorer-Modus: AN 🌍🔥")
+    :M.adv>=5?X("You said yes to life: new places, new firsts. Comfort zone? What comfort zone 😎","Du hast Ja zum Leben gesagt: neue Orte, erste Male. Komfortzone? Welche Komfortzone 😎")
+    :M.adv>=1?X("A few small adventures and they all count. Next step: one more 🌅","Ein paar kleine Abenteuer und alle zählen. Nächster Schritt: noch eins 🌅")
+    :X("A calm month without big adventures. Plan one for next time? ✈️","Ein ruhiger Monat ohne grosse Abenteuer. Plan doch eins für das nächste Mal? ✈️");
+  const sun=M.sunset+M.swim+M.view;
+  const advX=sun>=3?X(`${sun} sunsets, swims and views. You collect moments, not things 🌅`,`${sun} Sonnenuntergänge, Schwimmen und Aussichten. Du sammelst Momente, nicht Dinge 🌅`):"";
+  const socBase=M.soc>=15?X("Your social calendar is POPPING 🎉","Dein Social Calendar ist am BRENNEN 🎉")
+    :M.soc>=5?X("A lovely mix of friends and family time 💕","Ein schöner Mix aus Freund:innen- und Familienzeit 💕")
+    :X("A quiet social month. Recharge mode is valid 🌙","Ein ruhiger Social-Monat. Recharge-Modus ist völlig valid 🌙");
+  const socX=M.bff>=8?X(`Saw your best person ${M.bff}×. That friendship is goals 🫶`,`${M.bff}× deine beste Person gesehen. Diese Freundschaft ist Goals 🫶`)
+    :M.projx>0?X(`Project X: ${M.projx}×. Iconic, no further questions 😌`,`Project X: ${M.projx}×. Iconic, keine weiteren Fragen 😌`)
+    :M.deep>=3?X(`${M.deep} deep conversations. Emotional depth unlocked 💬`,`${M.deep} tiefe Gespräche. Emotionale Tiefe freigeschaltet 💬`)
+    :M.newfriend>0?X(`${M.newfriend} new friendship(s). Collecting good people 💕`,`${M.newfriend} neue Freundschaft(en). Du sammelst gute Menschen 💕`):"";
+  const whBase=M.wHome>M.days/2?X("Mostly cozy at home. Homebody era 🏡☁️","Meistens gemütlich zuhause. Homebody-Era 🏡☁️"):X("Always on the move, barely home! 🏃‍♀️💨","Immer unterwegs, kaum zuhause! 🏃‍♀️💨");
+  const whX=M.wHoliday>0?X(`${M.wHoliday} holiday days. You deserved every second 🌴`,`${M.wHoliday} Ferientage. Du hast jede Sekunde verdient 🌴`):M.wOffice>0?X(`${M.wOffice} office days. Slay that 9-to-5 💼`,`${M.wOffice} Tage im Büro. Slay that 9-to-5 💼`):"";
+  const dayBase=M.nospend>=5?X(`${M.nospend} no-spend days. Your wallet is clapping 👏💸`,`${M.nospend} No-Spend-Tage. Dein Portemonnaie klatscht 👏💸`)
+    :M.nospend>=1?X(`${M.nospend} no-spend days. Every single one counts 💸`,`${M.nospend} No-Spend-Tage. Jeder einzelne zählt 💸`)
+    :X("No no-spend days this time. Treat yourself, but maybe try one next week 😉","Diesmal kein No-Spend-Tag. Gönn dir, aber probier nächste Woche vielleicht einen 😉");
+  const dayX=M.proc>0?X(`You beat procrastination ${M.proc}×. Legendary 🏆`,`${M.proc}× Aufschieberitis besiegt. Legendär 🏆`)
+    :M.habits>=20?X(`${M.habits} habit wins (bed, shower, skincare, journal…). That’s a glow-up routine ✨`,`${M.habits} Habit-Siege (Bett, Dusche, Hautpflege, Tagebuch …). Das ist eine Glow-up-Routine ✨`):"";
+  const chaosBase=M.chaos>0?X("Chaos level: iconic. Without the chaos there would be no stories 🤪","Chaos-Level: iconic. Ohne Chaos gäbe es keine Geschichten 🤪")
+    :X("A suspiciously calm month. Who are you and what did you do with the chaos? 😂","Ein verdächtig ruhiger Monat. Wer bist du und was hast du mit dem Chaos gemacht? 😂");
+  const chaosX=M.dance>0?X(`Danced alone ${M.dance}×. The best kind of dance 💃`,`${M.dance}× allein getanzt. Die beste Art zu tanzen 💃`):"";
   const sl_=[
-  ["✨",name+" wrapped",days.length,"days logged",[["Longest logging streak",best+" "+tr("days")],["Average mood",avg(moods)+"/10"]]],
-  ["🧠","Your mood",avg(moods),"average mood out of 10",[["Happy days",C("happy")],["Okay days",C("ok")],["Sad days",C("sad")],["Lonely days",C("lonely")],["Confident days",C("confident")],["Days at peace",C("peace")],["Ridiculously good days",C("greatday")],["Times I cried",S("cried")],["Times I put myself first",S("first")],["Best mood day",bestDay?bestDay.split("-").reverse().join(".")+" ("+data[bestDay].mood+"/10)":0]]],
-  ["❤️","Love life",dates,"dates in total",[["Crushes",S("crush")],["First dates",S("d1")],["Second dates",S("d2")],["Third dates",S("d3")],["Kisses",S("kiss")],["Kissed someone new",S("kissnew")],["Times I flirted",S("flirt")],["New people met",S("newppl")],["Relationships started",S("relstart")],["Heartbreaks",S("heartbreak")]]],
-  ["🏃","Body & energy",S("gym")+S("run")+S("sport"),"workout sessions",[["Gym",S("gym")],["Runs",S("run")],["Walks",S("walk")],["Other sports",S("sport")],["Ergo exercises",S("ergo")],["Physio exercises",S("physio")],["Average sleep",avg(sl)+" h"],["Nights with 7h+",sl.filter(x=>x>=7).length],["Water days",C("water")],["Vitamin days",C("vit")],["Energetic days",C("energetic")],["Sick days",C("sick")],["Days I went outside",C("outside")]]],
-  ["☕","Food & drinks",S("coffee"),"coffees",[["Café visits",S("cafe")],["ElTonys",S("eltony")],["Ate out",S("eatout")],["Ordered food",S("order")],["Cooked for myself",S("cook")],["New restaurants",S("newrest")],["New recipes",S("newrecipe")],["New foods",S("newfood")]]],
-  ["🎬","Entertainment",S("movie")+S("series"),"movies & series",[["Movies",S("movie")],["Series",S("series")],["Books finished",S("book")],["Days I read",C("read")],["Concerts",S("concert")],["Festivals",S("festival")],["Parties",S("party")],["New hobbies",S("hobby")]]],
-  ["🌍","Adventures",S("city"),"cities visited",[["Countries",S("country")],["Weekend trips",S("weekend")],["Flights",S("flight")],["New places",S("newplace")],["Spontaneous things",S("spont")],["Scary things",S("scary")],["Said yes to the unexpected",S("yes")],["First-time experiences",S("firsttime")],["Comfort zone leaps",S("comfort")],["Sunsets",S("sunset")],["Swims",S("swim")],["Beautiful views",S("view")]]],
-  ["🫂","Your people",S("fam")+S("bff")+S("friends"),"times I saw loved ones",[["Family",S("fam")],["Best friend",S("bff")],["Other friends",S("friends")],["Girls’ nights",S("girls")],["Family gatherings",S("famgath")],["New friendships",S("newfriend")],["Birthdays",S("bday")],["Hosted someone",S("hosted")],["Deep conversations",S("deep")]]],
-  ["🏡","Whereabouts",W("Home"),"days at home",[["At my parents’",W("Parents")],["At friends’",W("Friends")],["On holiday",W("Holiday")],["Somewhere else",W("Other")],["Nights slept elsewhere",C("elsewhere")],["Day trips",C("daytrip")]]],
-  ["🧹","Daily life & money",C("nospend"),"no-spend days",[["Laundry loads",S("laundry")],["Public transport rides",S("transit")],["Clean apartment evenings",C("clean")],["Made my bed",C("bed")],["Journaled",C("journal")],["Skincare days",C("skin")],["Avoided scrolling",C("noscroll")],["To-do lists finished",C("todo")],["Procrastination beaten",C("proc")],["Times late",S("late")],["Impulse purchases",S("impulse")],["Online orders",S("online")],["Clothes bought",S("clothes")],["Parcels",S("parcel")],["Responsible money decisions",S("finresp")]]],
-  ["🤪","Pure chaos",S("embarrass"),"times I embarrassed myself",[["Stayed up way too late",S("lateup")],["Danced alone",S("dance")],["Cried over something ridiculous",S("cryfunny")],["Existential crises",S("exist")],["«Never doing that again»",S("never")]]]
+  ["✨",name+" wrapped",M.days,"days logged",[["Longest logging streak",M.streak+" "+tr("days")],["Average mood",M.moodN?f1(M.moodAvg)+"/10":0]],
+    V(X(`You showed up on ${M.days} days and your longest streak is ${M.streak} days in a row. Discipline AND main-character energy 👑`,`Du warst an ${M.days} Tagen dabei und deine längste Serie sind ${M.streak} Tage am Stück. Disziplin UND Main-Character-Energie 👑`),HP&&M.days>P.days?X(`That’s ${M.days-P.days} more day${M.days-P.days===1?"":"s"} than ${PN}!`,`Das ${M.days-P.days===1?"ist 1 Tag":"sind "+(M.days-P.days)+" Tage"} mehr als ${PNs}!`):"")],
+  ["🧠","Your mood",M.moodN?f1(ma):"–","average mood out of 10",[["Happy days",M.happy],["Okay days",M.ok],["Sad days",M.sad],["Lonely days",M.lonely],["Confident days",M.confident],["Days at peace",M.peace],["Ridiculously good days",M.greatday],["Times I cried",M.cried],["Times I put myself first",M.first],["Best mood day",M.bestDay?M.bestDay.split("-").reverse().join(".")+" ("+data[M.bestDay].mood+"/10)":0]],V(moodBase,moodX,mc())],
+  ["❤️","Love life",M.dates,"dates in total",[["Crushes",M.crush],["First dates",M.d1],["Second dates",M.d2],["Third dates",M.d3],["Further dates",M.dx],["Kisses",M.kissnew],["Tried to meet someone new",M.trymeet],["Times I flirted",M.flirt],["New people met",M.newppl],["Relationships started",M.relstart],["Heartbreaks",M.heartbreak]],V(loveBase,loveX,vs([["dates","dates","Dates"],["kissnew","kiss days","Kuss-Tage"],["flirt","flirting","Flirten"],["trymeet","tries to meet someone new","Kennenlern-Versuche"]]))],
+  ["🏃","Body & energy",M.workouts,"workout sessions",[["Gym",M.gym],["Runs",M.run],["Walks",M.walk],["Other sports",M.sport],["Ergo exercises",M.ergo],["Physio exercises",M.physio],["Average sleep",M.sleepAvg?f1(M.sleepAvg)+" h":0],["Nights with 7h+",M.sleep7],["Water days",M.water],["Vitamin days",M.vit],["Energetic days",M.energetic],["Sick days",M.sick],["Days I went outside",M.outside]],V(bodyBase,exer,sleepX,vs([["workouts","workouts","Workouts"],["water","water days","Wasser-Tage"],["energetic","energetic days","Energie-Tage"],["exer","ergo/physio sessions","Ergo-/Physio-Übungen"]]))],
+  ["☕","Food & drinks",M.coffee,"coffees",[["Café visits",M.cafe],["ElTonys",M.eltony],["Alcohol",M.alcohol],["Ate out",M.eatout],["Ordered food",M.order],["Cooked for myself",M.cook],["New restaurants",M.newrest],["New recipes",M.newrecipe],["New foods",M.newfood]],V(foodBase,foodX,vs([["coffee","coffees","Kaffees"],["alcohol","drinks with alcohol","Drinks mit Alkohol"],["cook","times cooked","Mal gekocht"],["eatout","times eating out","Mal auswärts gegessen"]]))],
+  ["🎬","Entertainment",M.sessions,"watch sessions",[["Times watched a movie",M.movie],["Times watched a series",M.series],["Days I read",M.read],["Concerts",M.concert],["Festivals",M.festival],["Parties",M.party],["New hobbies",M.hobby]],V(entBase,entX,vs([["sessions","watch sessions","Schau-Sessions"],["read","reading days","Lese-Tage"]]))],
+  ["🌍","Adventures",M.city,"cities visited",[["Countries",M.country],["Weekend trips",M.weekend],["Flights",M.flight],["New places",M.newplace],["Spontaneous things",M.spont],["Scary things",M.scary],["Said yes to the unexpected",M.yes],["First-time experiences",M.firsttime],["Comfort zone leaps",M.comfort],["Sunsets",M.sunset],["Swims",M.swim],["Beautiful views",M.view]],V(advBase,advX,vs([["adv","adventures","Abenteuer"]]))],
+  ["🫂","Your people",M.fam+M.bff+M.friends,"times I saw loved ones",[["Family",M.fam],["Best friend",M.bff],["Project X",M.projx],["Other friends",M.friends],["Girls’ nights",M.girls],["Family gatherings",M.famgath],["New friendships",M.newfriend],["Birthdays",M.bday],["Hosted someone",M.hosted],["Deep conversations",M.deep]],V(socBase,socX,vs([["soc","meet-ups","Treffen"]]))],
+  ["🏡","Whereabouts",M.wHome,"days at home",[["At my parents’",M.wParents],["At friends’",M.wFriends],["At the office",M.wOffice],["On holiday",M.wHoliday],["Somewhere else",M.wOther],["Nights slept elsewhere",M.elsewhere],["Day trips",M.daytrip]],V(whBase,whX,vs([["wHome","days at home","Tage zuhause"],["wOffice","office days","Büro-Tage"]]))],
+  ["🧹","Daily life & money",M.nospend,"no-spend days",[["Laundry loads",M.laundry],["Public transport rides",M.transit],["Clean apartment evenings",M.clean],["Made my bed",M.bed],["Showered days",M.shower],["Journaled",M.journal],["Skincare days",M.skin],["Avoided scrolling",M.noscroll],["To-do lists finished",M.todo],["Procrastination beaten",M.proc],["Times late",M.late],["Impulse purchases",M.impulse],["Online orders",M.online],["Clothes bought",M.clothes],["Parcels",M.parcel],["Responsible money decisions",M.finresp]],V(dayBase,dayX,vs([["nospend","no-spend days","No-Spend-Tage"],["habits","habit wins","Habit-Siege"]]))],
+  ["🤪","Pure chaos",M.embarrass,"times I embarrassed myself",[["Stayed up way too late",M.lateup],["Danced alone",M.dance],["Cried over something ridiculous",M.cryfunny],["Existential crises",M.exist],["«Never doing that again»",M.never]],V(chaosBase,chaosX,vs([["chaos","chaos moments","Chaos-Momente"]]))]
   ];
   if(ws.i>sl_.length)ws.i=0;
+  const hl=M.list.filter(d=>data[d].high).sort((a,b)=>(data[b].mood||0)-(data[a].mood||0)).slice(0,4);
   const total=sl_.length+1;
   let stage;
   if(ws.i<sl_.length){const s=sl_[ws.i];
-    stage=`<div class="stage g${ws.i%6}" data-a="next"><h3>${s[0]} ${tr(s[1])}</h3><p class="big">${s[2]}</p><p class="bl">${tr(s[3])}</p>${s[4].filter(r=>r[1]!==0&&r[1]!=="0"&&r[1]!=="–"&&r[1]!=="").map(r=>`<div class="st"><span>${tr(r[0])}</span><b>${esc(r[1])}</b></div>`).join("")}</div>`}
-  else stage=`<div class="stage g0" data-a="next"><h3>🌟 ${lang==="de"?"Highlights von":"Highlights of"} ${name}</h3>${hl.length?hl.map(d=>`<p class="hl">${esc(data[d].high)}<br><small>${d.split("-").reverse().join(".")}</small></p>`).join(""):'<p class="bl">${tr("No highlights written yet.")}</p>'}<p class="bl" style="margin-top:14px">${lang==="de"?(ws.m?"Das war dein Monat.":"Das war dein Jahr."):(ws.m?"That’s your month.":"That’s your year.")} 💜</p></div>`;
+    stage=`<div class="stage g${ws.i%6}" data-a="next"><h3>${s[0]} ${tr(s[1])}</h3><p class="big">${s[2]}</p><p class="bl">${tr(s[3])}</p>${s[5]?`<p class="vibe">${esc(s[5])}</p>`:""}${s[4].filter(r=>r[1]!==0&&r[1]!=="0"&&r[1]!=="–"&&r[1]!=="").map(r=>`<div class="st"><span>${tr(r[0])}</span><b>${esc(r[1])}</b></div>`).join("")}</div>`}
+  else stage=`<div class="stage g0" data-a="next"><h3>🌟 ${lang==="de"?"Highlights von":"Highlights of"} ${name}</h3>${hl.length?hl.map(d=>`<p class="hl">${esc(data[d].high)}<br><small>${d.split("-").reverse().join(".")}</small></p>`).join(""):`<p class="bl">${tr("No highlights written yet.")}</p>`}<p class="vibe" style="margin-top:14px">${X(`You showed up for yourself on ${M.days} days. That’s the real flex. So proud of you, hype girl! 💜`,`Du bist an ${M.days} Tagen für dich dagewesen. Das ist der wahre Flex. So stolz auf dich, Hype Girl! 💜`)}</p></div>`;
   return`<h1>wrapped</h1>`+sel+`<div class="dots">${Array.from({length:total},(_,i)=>`<i class="${i<=ws.i?"on":""}"></i>`).join("")}</div>`+stage+`<div class="pn"><button data-a="prevs">${tr("‹ Back")}</button><button data-a="next">${tr("Next ›")}</button></div>`;
 }
 // ====== EVENTS ======
@@ -239,7 +333,7 @@ document.addEventListener("click",e=>{
     if(a==="tick")set(k,get(k)?0:1);
     if(a==="inc"){if((get(k)||0)<+b.dataset.max)set(k,(get(k)||0)+1)}
     if(a==="dec")set(k,Math.max(0,(get(k)||0)-1));
-    if(a==="where")set(k,get(k)===b.dataset.v?"":b.dataset.v);
+    if(a==="where"){const arr=[].concat(get(k)||[]),v=b.dataset.v,ix=arr.indexOf(v);ix<0?arr.push(v):arr.splice(ix,1);set(k,arr)}
     if(a==="rmlist"){const l=[...(get(k)||[])];l.splice(+b.dataset.i,1);set(k,l)}
     const y=scrollY;render();scrollTo(0,y);return;
   }
